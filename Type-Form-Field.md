@@ -66,3 +66,42 @@ echo $this->form->field('religion', $opts);
 ?>
 ```
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-radio.png)
+
+## text
+
+Adalah standar input. Opsi ini mengenal dan mengimplementasikan rules `required`, `regex`, `numeric`, `length`, dan `alnumdash`.
+
+Pada kondisi tertentu, jika nilai yang di-input user mungkin bagian dari data yang diketahui, akan lebih baik jika menambahkan properti `options` yang nantinya digunakan oleh input sebagai `typeahead`.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'regional' => [
+        'type'      => 'text',
+        'label'     => 'Regional',
+        'options'   => ['Jakarta Barat', 'Jakarta Timur', 'Jakarta Utara'],
+        'rules'     => [
+            'required' => true,
+            ...
+        ]
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('regional'); ?>
+
+<?php
+// Gunakan options custom
+$opts = [
+    'Jakarta Barat',
+    'Jakarta Timur'
+];
+echo $this->form->field('regional', $opts);
+?>
+```
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-text.png)

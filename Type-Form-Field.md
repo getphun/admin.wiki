@@ -67,6 +67,40 @@ echo $this->form->field('religion', $opts);
 ```
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-radio.png)
 
+## select
+
+Adalah type field untuk menggenerasi select. Properti `options` atau parameter ke dua dari fungsi `$this->form->field` harus terisi.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'status' => [
+        'type'      => 'select',
+        'label'     => 'Status',
+        'options'   => [
+            '1' => 'Deleted',
+            '2' => 'Unverified',
+            '3' => 'Verified',
+            '4' => 'Official'
+        ],
+        'rules'     => []
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('status'); ?>
+
+// Options dari parameter kedua
+$opts = ['1' => 'Deleted', '2' => 'Unverified'];
+<?= $this->form->field('status', $opts); ?>
+```
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-select.png)
+
 ## text
 
 Adalah standar form input. Opsi ini mengenal dan mengimplementasikan rule `required`, `regex`, `numeric`, `length`, dan `alnumdash`. Type ini memiliki beberapa varian seperti `email`, `color`, `url`, `number`, `password`, `search`, dan `tel`, yang artinya type-type tersebut bisa diset menjadi properti `type` di form field type.

@@ -155,3 +155,27 @@ Ketika properti `type` diubah menjadi `email`, maka secara otomatis attribute ty
 ```
 
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-email.png)
+
+## textarea
+
+Adalah type field untuk menggenerasi textarea. Type ini mengenal dan mengimplementasikan form rule `length` dan `required`.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'about' => [
+        'type'      => 'textarea',
+        'label'     => 'About',
+        'rules'     => []
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('about'); ?>
+```
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-textarea.png)

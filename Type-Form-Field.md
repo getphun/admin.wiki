@@ -26,6 +26,43 @@ Membuat form dengan type checkbox. Satu-satunya form-validation rule yang dikena
 ```
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-checkbox.png)
 
+## checkbox-tree
+
+Adalah form dengan koleksi checkbox dalam bentuk tree. Form ini memungkinkan pemilihan beberapa object yang memiliki parent sekaligus.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'category' => [
+        'type'      => 'checkbox-tree',
+        'label'     => 'Categories',
+        'rules'     => []
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?php
+// Gunakan options custom
+$opts = [
+    ['id' => 1,  'name' => 'Item #1',  'parent' => 0],
+    ['id' => 5,  'name' => 'Item #5',  'parent' => 1],
+    ['id' => 7,  'name' => 'Item #7',  'parent' => 5],
+    ['id' => 14, 'name' => 'Item #14', 'parent' => 7],
+    ['id' => 24, 'name' => 'Item #24', 'parent' => 7],
+    ['id' => 9,  'name' => 'Item #9',  'parent' => 5],
+    ['id' => 15, 'name' => 'Item #15', 'parent' => 9],
+];
+echo $this->form->field('category', $opts);
+?>
+```
+
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-checkbox-tree.png)
+
 ## radio
 
 Adalah type form yang menyediakan beberapa opsi dalam bentuk radio. Opsi ini membutuhkan properti `options` dari konfigurasi atau bisa juga dari `form->field` parameter.

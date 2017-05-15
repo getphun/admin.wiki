@@ -2,21 +2,26 @@ Modul `admin` datang dengan berbagai form field type yang siap digunakan. Konfig
 
 ## checkbox
 
-Membuat form dengan type checkbox.
+Membuat form dengan type checkbox. Satu-satunya form-validation rule yang dikenal oleh type ini adalah `required`.
 
 ```php
+// ./etc/config.php
 ...
 'form-name' => [
     'featured' => [
         'type'    => 'checkbox',
         'label'   => 'Featured',
-        'rules'   => []
+        'rules'   => [
+            'required' => true
+        ]
     ]
 ]
 ...
 ```
 
 ```php
-// view
+// ./theme/admin/home/index.phtml
+
 <?= $this->form->field('featured'); ?>
 ```
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-checkbox.png)

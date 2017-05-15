@@ -105,3 +105,4 @@ echo $this->form->field('regional', $opts);
 ?>
 ```
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-text.png)
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-text-typeahead.png)

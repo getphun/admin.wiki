@@ -95,8 +95,8 @@ Adalah type field untuk menggenerasi select. Properti `options` atau parameter k
 
 <?= $this->form->field('status'); ?>
 
-// Options dari parameter kedua
 <?php
+// Options dari parameter kedua
 $opts = ['1' => 'Deleted', '2' => 'Unverified'];
 echo $this->form->field('status', $opts);
 ?>

@@ -71,6 +71,29 @@ echo $this->form->field('religion', $opts);
 
 Adalah standar input. Opsi ini mengenal dan mengimplementasikan rules `required`, `regex`, `numeric`, `length`, dan `alnumdash`.
 
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'regional' => [
+        'type'      => 'text',
+        'label'     => 'Regional',
+        'rules'     => [
+            'required' => true,
+            ...
+        ]
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('regional'); ?>
+```
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-text.png)
+
 Pada kondisi tertentu, jika nilai yang di-input user mungkin bagian dari data yang diketahui, akan lebih baik jika menambahkan properti `options` yang nantinya digunakan oleh input sebagai `typeahead`.
 
 ```php
@@ -90,19 +113,24 @@ Pada kondisi tertentu, jika nilai yang di-input user mungkin bagian dari data ya
 ...
 ```
 
-```php
-// ./theme/admin/home/index.phtml
+Nilai option juga bisa dikirim melalui property kedua `$this->form->field` dengan mengirim array options yang ingin diset. Contohnya `$this->form->field('regional', ['Jakarta Utara', 'Jakarta Timur']);`.
 
-<?= $this->form->field('regional'); ?>
-
-<?php
-// Gunakan options custom
-$opts = [
-    'Jakarta Barat',
-    'Jakarta Timur'
-];
-echo $this->form->field('regional', $opts);
-?>
-```
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-text.png)
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-text-typeahead.png)
+
+Form type `text` juga mendukung penambahan icon di bagian depan input dengan menambahkan properti `icon`. Isikan nilai icon dengan nama font awesome tanpa prefix `fa fa-`.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'regional' => [
+        'type'      => 'text',
+        'label'     => 'Regional',
+        'rules'     => [],
+        'icon'      => 'bath' // http://fontawesome.io/icon/bath/
+    ]
+]
+...
+```
+
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-text-icon.png)

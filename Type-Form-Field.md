@@ -96,8 +96,10 @@ Adalah type field untuk menggenerasi select. Properti `options` atau parameter k
 <?= $this->form->field('status'); ?>
 
 // Options dari parameter kedua
+<?php
 $opts = ['1' => 'Deleted', '2' => 'Unverified'];
-<?= $this->form->field('status', $opts); ?>
+echo $this->form->field('status', $opts);
+?>
 ```
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-select.png)
 

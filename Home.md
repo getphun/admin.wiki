@@ -14,9 +14,7 @@ return [
 ];
 ```
 
-Pembatasan akses masing-masing user ditentukan oleh perms yang mereka miliki. Semua data permission disimpan di tabel `user_perms`, sementara data permissions yang masing-masing user miliki disimpan di tabel `user_perms_chain`. Khusus untuk user dengan id 1 akan secara otomatis memiliki semua permissins yang terdaftar.
-
-1. [User Permissios] [.](User-Permissions)
+1. [User Permissios](User-Permissions)
 1. [Admin Widget] [.](Admin-Widget)
 1. [Admin Menu] [.](Admin-Menu)
 1. [Tipe Field Form] [.](Type-Form-Field)

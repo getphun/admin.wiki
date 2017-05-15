@@ -25,3 +25,44 @@ Membuat form dengan type checkbox. Satu-satunya form-validation rule yang dikena
 <?= $this->form->field('featured'); ?>
 ```
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-checkbox.png)
+
+## radio
+
+Adalah type form yang menyediakan beberapa opsi dalam bentuk radio. Opsi ini membutuhkan properti `options` dari konfigurasi atau bisa juga dari `form->field` parameter.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'religion' => [
+        'type'      => 'radio',
+        'label'     => 'Religion',
+        'options'   => [
+            'islam'     => 'Islam',
+            'kristen'   => 'Kristen', 
+            'protestan' => 'Protestan',
+            'hindu'     => 'Hindu',
+            'budha'     => 'Budha'
+        ],
+        'rules'     => []
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+// Gunakan standar options
+<?= $this->form->field('religion'); ?>
+
+<?php
+// Gunakan options custom
+$opts = [
+    'islam' => 'Islam',
+    'kristem' => 'Kristen'
+];
+echo $this->form->field('religion', $opts);
+?>
+```
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-radio.png)

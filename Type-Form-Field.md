@@ -26,30 +26,6 @@ Membuat form dengan type checkbox. Satu-satunya form-validation rule yang dikena
 ```
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-checkbox.png)
 
-## email
-
-Adalah form field khusus untuk menerima email. Type email inherit dari type `text` dengan penambahan properti `icon` secara otomatis dan dengan input type di set menjadi `email`.
-
-```php
-// ./etc/config.php
-...
-'form-name' => [
-    'email' => [
-        'type'      => 'email',
-        'label'     => 'Email',
-        'rules'     => []
-    ]
-]
-...
-```
-
-```php
-// ./theme/admin/home/index.phtml
-
-<?= $this->form->field('email'); ?>
-```
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-email.png)
-
 ## radio
 
 Adalah type form yang menyediakan beberapa opsi dalam bentuk radio. Opsi ini membutuhkan properti `options` dari konfigurasi atau bisa juga dari `form->field` parameter.
@@ -93,7 +69,7 @@ echo $this->form->field('religion', $opts);
 
 ## text
 
-Adalah standar input. Opsi ini mengenal dan mengimplementasikan rules `required`, `regex`, `numeric`, `length`, dan `alnumdash`.
+Adalah standar form input. Opsi ini mengenal dan mengimplementasikan rule `required`, `regex`, `numeric`, `length`, dan `alnumdash`. Type ini memiliki beberapa varian seperti `email`, `color`, `url`, `number`, `password`, `search`, dan `tel`, yang artinya type-type tersebut bisa diset menjadi properti `type` di form field type.
 
 ```php
 // ./etc/config.php
@@ -118,6 +94,7 @@ Adalah standar input. Opsi ini mengenal dan mengimplementasikan rules `required`
 ```
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-text.png)
 
+### Properti options
 Pada kondisi tertentu, jika nilai yang di-input user mungkin bagian dari data yang diketahui, akan lebih baik jika menambahkan properti `options` yang nantinya digunakan oleh input sebagai `typeahead`.
 
 ```php
@@ -141,6 +118,7 @@ Nilai option juga bisa dikirim melalui property kedua `$this->form->field` denga
 
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-text-typeahead.png)
 
+### Properti icon
 Form type `text` juga mendukung penambahan icon di bagian depan input dengan menambahkan properti `icon`. Isikan nilai icon dengan nama font awesome tanpa prefix `fa fa-`.
 
 ```php
@@ -158,3 +136,22 @@ Form type `text` juga mendukung penambahan icon di bagian depan input dengan men
 ```
 
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-text-icon.png)
+
+### Varian email
+
+Ketika properti `type` diubah menjadi `email`, maka secara otomatis attribute type pada input diubah menjadi `email` dan properti `icon` diset secara otomatis oleh system.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'email' => [
+        'type'      => 'email',
+        'label'     => 'Email',
+        'rules'     => []
+    ]
+]
+...
+```
+
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-email.png)

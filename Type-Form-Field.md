@@ -26,6 +26,30 @@ Membuat form dengan type checkbox. Satu-satunya form-validation rule yang dikena
 ```
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-checkbox.png)
 
+## email
+
+Adalah form field khusus untuk menerima email. Type email inherit dari type `text` dengan penambahan properti `icon` secara otomatis dan dengan input type di set menjadi `email`.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'email' => [
+        'type'      => 'email',
+        'label'     => 'Email',
+        'rules'     => []
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('email'); ?>
+```
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-email.png)
+
 ## radio
 
 Adalah type form yang menyediakan beberapa opsi dalam bentuk radio. Opsi ini membutuhkan properti `options` dari konfigurasi atau bisa juga dari `form->field` parameter.

@@ -204,6 +204,50 @@ echo $this->form->field('status', $opts);
 ```
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-select.png)
 
+## select-ajax
+
+Adalah tipe select field dimana sumber data diambil dari ajax. Tipe field ini cocok
+untuk memilih object yang mungkin sangat banyak sehingga akan terlalu berat jika
+harus menampilkan semuanya.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'user' => [
+        'type'    => 'select-ajax',
+        'label'   => 'User',
+        'source'  => 'adminUserFilter',
+        'rules'   => []
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('user'); ?>
+```
+
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-select-ajax.png)
+
+Properti `source` harus diisi dengan nilai nama router yang akan dipanggil ketika
+mencari opsi select.
+
+Data yang diharapkan pengembalian server adalah sebagai berikut:
+
+```json
+{
+    "data": {
+        "1": "Iqbal Fauzi"
+    }
+}
+```
+
+Dimana `1` adalah nilai yang akan dikirim berbarengan form, dan `Iqbal Fauzi` adalah
+label yang ditampilkan ke user.
+
 ## text
 
 Adalah standar form input. Opsi ini mengenal dan mengimplementasikan rule `required`, `regex`, `numeric`, `length`, dan `alnumdash`. Type ini memiliki beberapa varian seperti `email`, `color`, `url`, `number`, `password`, `search`, dan `tel`, yang artinya type-type tersebut bisa diset menjadi properti `type` di form field type.

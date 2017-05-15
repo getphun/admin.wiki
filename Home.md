@@ -17,6 +17,6 @@ return [
 1. [User Permissios](User-Permissions)
 1. [Admin Widget](Admin-Widget)
 1. [Admin Menu](Admin-Menu)
-1. [Tipe Field Form] [.](Type-Form-Field)
+1. [Tipe Field Form](Type-Form-Field)
 1. [Kontroler] [.](Admin-Controller)
 1. [Template] [.](Admin-Template)

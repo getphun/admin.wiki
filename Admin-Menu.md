@@ -21,7 +21,7 @@ return [
                         'label' => 'Category',
                         'order' => 2,
                         'target' => 'adminPostCategory',
-                        'perms' => read_post_category',
+                        'perms' => 'read_post_category',
                         'separator' => true
                     ]
                 ]

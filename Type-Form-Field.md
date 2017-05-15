@@ -67,6 +67,44 @@ echo $this->form->field('religion', $opts);
 ```
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-radio.png)
 
+## radio-tree
+
+Adalah type form yang menyediakan opsi radio dengan bentuk tree. Masing-masing item
+harus memiliki properti `id` untuk value, `name` untuk label, dan `parent` untuk
+menentukan berada dibawah item siapa dia disimpan.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'parent' => [
+        'type'      => 'radio-tree',
+        'label'     => 'Parent',
+        'rules'     => []
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?php
+// Gunakan options custom
+$opts = [
+    ['id' => 1, 'name' => 'Item #1', 'parent' => 0],
+    ['id' => 2, 'name' => 'Item #2', 'parent' => 0],
+    ['id' => 9, 'name' => 'Item #9', 'parent' => 2],
+    ['id' => 11, 'name' => 'Item #11', 'parent' => 9],
+    ['id' => 12, 'name' => 'Item #12', 'parent' => 9],
+    ['id' => 21, 'name' => 'Item #21', 'parent' => 9],
+    ['id' => 22, 'name' => 'Item #22', 'parent' => 9],
+];
+echo $this->form->field('parent', $opts);
+?>
+```
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-radio-tree.png)
+
 ## select
 
 Adalah type field untuk menggenerasi select. Properti `options` atau parameter ke dua dari fungsi `$this->form->field` harus terisi.

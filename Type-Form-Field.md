@@ -11,9 +11,7 @@ Membuat form dengan type checkbox. Satu-satunya form-validation rule yang dikena
     'featured' => [
         'type'    => 'checkbox',
         'label'   => 'Featured',
-        'rules'   => [
-            'required' => true
-        ]
+        'rules'   => []
     ]
 ]
 ...
@@ -25,6 +23,34 @@ Membuat form dengan type checkbox. Satu-satunya form-validation rule yang dikena
 <?= $this->form->field('featured'); ?>
 ```
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-checkbox.png)
+
+## checkbox-multiple
+
+Membuat form dengan multiple checkbox. Type ini cocok untuk pemilihan beberapa object sekaligus.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'tag' => [
+        'type'    => 'checkbox-multiple',
+        'label'   => 'Tags',
+        'rules'   => []
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+$tags = [];
+for($i=1; $i<10; $i++)
+    $tags[$i] = 'Item #' . $i;
+
+<?= $this->form->field('tag', $tags); ?>
+```
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-checkbox-multiple.png)
 
 ## checkbox-tree
 

@@ -22,7 +22,7 @@ Membuat form dengan type checkbox. Satu-satunya form-validation rule yang dikena
 
 <?= $this->form->field('featured'); ?>
 ```
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-checkbox.png)
+![checkbox](https://github.com/getphun/admin/raw/master/_doc/form-checkbox.png)
 
 ## checkbox-multiple
 
@@ -50,7 +50,7 @@ for($i=1; $i<10; $i++)
 
 <?= $this->form->field('tag', $tags); ?>
 ```
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-checkbox-multiple.png)
+![checkbox multiple](https://github.com/getphun/admin/raw/master/_doc/form-checkbox-multiple.png)
 
 ## checkbox-tree
 
@@ -87,7 +87,7 @@ echo $this->form->field('category', $opts);
 ?>
 ```
 
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-checkbox-tree.png)
+![checkbox tree](https://github.com/getphun/admin/raw/master/_doc/form-checkbox-tree.png)
 
 ## date
 
@@ -113,7 +113,7 @@ Adalah type field yang menerima input date dengan format `Y-m-d`.
 
 <?= $this->form->field('birthday'); ?>
 ```
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-date.png)
+![date](https://github.com/getphun/admin/raw/master/_doc/form-date.png)
 
 ### Varian datetime
 
@@ -141,7 +141,7 @@ input ini adalah dalam format `Y-m-d H:i:s`.
 <?= $this->form->field('published'); ?>
 ```
 
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-datetime.png)
+![datetime](https://github.com/getphun/admin/raw/master/_doc/form-datetime.png)
 
 ### Varian month
 
@@ -168,7 +168,7 @@ Field engan type `month` menerima input bulan dan tahun saja.
 <?= $this->form->field('month'); ?>
 ```
 
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-month.png)
+![month](https://github.com/getphun/admin/raw/master/_doc/form-month.png)
 
 ### Varian time
 
@@ -195,7 +195,7 @@ Field engan type `time` menerima input jam saja dalam format `H:i:s`.
 <?= $this->form->field('time'); ?>
 ```
 
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-time.png)
+![time](https://github.com/getphun/admin/raw/master/_doc/form-time.png)
 
 ## radio
 
@@ -236,7 +236,7 @@ $opts = [
 echo $this->form->field('religion', $opts);
 ?>
 ```
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-radio.png)
+![radio](https://github.com/getphun/admin/raw/master/_doc/form-radio.png)
 
 ## radio-tree
 
@@ -274,7 +274,7 @@ $opts = [
 echo $this->form->field('parent', $opts);
 ?>
 ```
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-radio-tree.png)
+![radio tree](https://github.com/getphun/admin/raw/master/_doc/form-radio-tree.png)
 
 ## select
 
@@ -310,7 +310,7 @@ $opts = ['1' => 'Deleted', '2' => 'Unverified'];
 echo $this->form->field('status', $opts);
 ?>
 ```
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-select.png)
+![select](https://github.com/getphun/admin/raw/master/_doc/form-select.png)
 
 ## select-ajax
 
@@ -338,7 +338,7 @@ harus menampilkan semuanya.
 <?= $this->form->field('user'); ?>
 ```
 
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-select-ajax.png)
+![select ajax](https://github.com/getphun/admin/raw/master/_doc/form-select-ajax.png)
 
 Properti `source` harus diisi dengan nilai nama router yang akan dipanggil ketika
 mencari opsi select.
@@ -381,7 +381,7 @@ Adalah standar form input. Opsi ini mengenal dan mengimplementasikan rule `requi
 
 <?= $this->form->field('regional'); ?>
 ```
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-text.png)
+![text](https://github.com/getphun/admin/raw/master/_doc/form-text.png)
 
 ### Properti options
 Pada kondisi tertentu, jika nilai yang di-input user mungkin bagian dari data yang diketahui, akan lebih baik jika menambahkan properti `options` yang nantinya digunakan oleh input sebagai `typeahead`.
@@ -405,7 +405,7 @@ Pada kondisi tertentu, jika nilai yang di-input user mungkin bagian dari data ya
 
 Nilai option juga bisa dikirim melalui property kedua `$this->form->field` dengan mengirim array options yang ingin diset. Contohnya `$this->form->field('regional', ['Jakarta Utara', 'Jakarta Timur']);`.
 
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-text-typeahead.png)
+![text typeahead](https://github.com/getphun/admin/raw/master/_doc/form-text-typeahead.png)
 
 ### Properti icon
 Form type `text` juga mendukung penambahan icon di bagian depan input dengan menambahkan properti `icon`. Isikan nilai icon dengan nama font awesome tanpa prefix `fa fa-`.
@@ -424,7 +424,7 @@ Form type `text` juga mendukung penambahan icon di bagian depan input dengan men
 ...
 ```
 
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-text-icon.png)
+![text icon](https://github.com/getphun/admin/raw/master/_doc/form-text-icon.png)
 
 ### Varian email
 
@@ -443,7 +443,7 @@ Ketika properti `type` diubah menjadi `email`, maka secara otomatis attribute ty
 ...
 ```
 
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-email.png)
+![email](https://github.com/getphun/admin/raw/master/_doc/form-email.png)
 
 ## textarea
 
@@ -467,4 +467,28 @@ Adalah type field untuk menggenerasi textarea. Type ini mengenal dan mengimpleme
 
 <?= $this->form->field('about'); ?>
 ```
-![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-textarea.png)
+![textarea](https://github.com/getphun/admin/raw/master/_doc/form-textarea.png)
+
+## wysiwyg
+
+Adalah type field untuk menggenerasi tinymce.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'content' => [
+        'type'      => 'wysiwyg',
+        'label'     => 'Content',
+        'rules'     => []
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('content'); ?>
+```
+![wysiwyg](https://github.com/getphun/admin/raw/master/_doc/form-wysiwyg.png)

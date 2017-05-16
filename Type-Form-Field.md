@@ -143,6 +143,60 @@ input ini adalah dalam format `Y-m-d H:i:s`.
 
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-datetime.png)
 
+### Varian month
+
+Field engan type `month` menerima input bulan dan tahun saja.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'month' => [
+        'type'      => 'month',
+        'label'     => 'Published',
+        'rules'     => [
+            'date'      => 'H:i:s'
+        ]
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('month'); ?>
+```
+
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-month.png)
+
+### Varian time
+
+Field engan type `time` menerima input jam saja dalam format `H:i:s`.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'time' => [
+        'type'      => 'time',
+        'label'     => 'Published',
+        'rules'     => [
+            'date'      => 'H:i:s'
+        ]
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('time'); ?>
+```
+
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-time.png)
+
 ## radio
 
 Adalah type form yang menyediakan beberapa opsi dalam bentuk radio. Opsi ini membutuhkan properti `options` dari konfigurasi atau bisa juga dari `form->field` parameter.

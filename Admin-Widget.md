@@ -73,3 +73,5 @@ class Home extends \AdminWidget
     }
 }
 ```
+
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/widget-general.png)

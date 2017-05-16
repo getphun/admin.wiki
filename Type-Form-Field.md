@@ -89,6 +89,32 @@ echo $this->form->field('category', $opts);
 
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-checkbox-tree.png)
 
+## date
+
+Adalah type field yang menerima input date dengan format `Y-m-d`.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'birthday' => [
+        'type'      => 'date',
+        'label'     => 'Birthday',
+        'rules'     => [
+            'date'      => 'Y-m-d'
+        ]
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('birthday'); ?>
+```
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-date.png)
+
 ## radio
 
 Adalah type form yang menyediakan beberapa opsi dalam bentuk radio. Opsi ini membutuhkan properti `options` dari konfigurasi atau bisa juga dari `form->field` parameter.

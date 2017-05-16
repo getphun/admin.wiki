@@ -115,6 +115,34 @@ Adalah type field yang menerima input date dengan format `Y-m-d`.
 ```
 ![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-date.png)
 
+### Varian datetime
+
+Field dengan type `datetime` akan secara otomatis menerima opsi jam. Hasil dari
+input ini adalah dalam format `Y-m-d H:i:s`.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'published' => [
+        'type'      => 'datetime',
+        'label'     => 'Published',
+        'rules'     => [
+            'date'      => 'Y-m-d'
+        ]
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('published'); ?>
+```
+
+![Checkbox](https://github.com/getphun/admin/raw/master/_doc/form-datetime.png)
+
 ## radio
 
 Adalah type form yang menyediakan beberapa opsi dalam bentuk radio. Opsi ini membutuhkan properti `options` dari konfigurasi atau bisa juga dari `form->field` parameter.

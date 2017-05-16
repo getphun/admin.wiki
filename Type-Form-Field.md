@@ -197,6 +197,34 @@ Field engan type `time` menerima input jam saja dalam format `H:i:s`.
 
 ![time](https://github.com/getphun/admin/raw/master/_doc/form-time.png)
 
+## multiple-ajax
+
+Adalah field type yang mengambil beberapa object dari ajax dan menyimpannya dalam
+satu array input. Type ini cocok untuk memilih beberapa object dalam satu field
+dimana opsi untuk field tersebut terlalu banyak sehingga akan memberatkan jika 
+harus menampilkan semua data sekaligus.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'contributer' => [
+        'type'      => 'multiple-ajax',
+        'label'     => 'Contributors',
+        'source'    => 'adminUserFilter',
+        'rules'     => []
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('contributer'); ?>
+```
+![multiple ajax](https://github.com/getphun/admin/raw/master/_doc/form-multiple-ajax.png)
+
 ## radio
 
 Adalah type form yang menyediakan beberapa opsi dalam bentuk radio. Opsi ini membutuhkan properti `options` dari konfigurasi atau bisa juga dari `form->field` parameter.

@@ -197,6 +197,33 @@ Field engan type `time` menerima input jam saja dalam format `H:i:s`.
 
 ![time](https://github.com/getphun/admin/raw/master/_doc/form-time.png)
 
+## file
+
+Adalah fiel type yang memungkinkan user memilih file yang pernah diupload atau
+mengupload file baru.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'avatar' => [
+        'type'      => 'file',
+        'label'     => 'Avatar',
+        'rules'     => [
+            'file'      => 'image/*'
+        ]
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('avatar'); ?>
+```
+![multiple ajax](https://github.com/getphun/admin/raw/master/_doc/form-file.png)
+
 ## multiple-ajax
 
 Adalah field type yang mengambil beberapa object dari ajax dan menyimpannya dalam

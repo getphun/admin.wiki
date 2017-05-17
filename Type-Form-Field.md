@@ -252,6 +252,33 @@ harus menampilkan semua data sekaligus.
 ```
 ![multiple ajax](https://github.com/getphun/admin/raw/master/_doc/form-multiple-ajax.png)
 
+## multiple-file
+
+Adalah type field yang menerima banyak file dalam satu field. Field type ini cocok
+untuk mengambil beberapa file gambar untuk mengisi kolom preview suatu produk.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'preview' => [
+        'type'      => 'multiple-file',
+        'label'     => 'Preview',
+        'rules'     => [
+            'file'      => 'image/*'
+        ]
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('preview'); ?>
+```
+![multiple file](https://github.com/getphun/admin/raw/master/_doc/form-multiple-file.png)
+
 ## radio
 
 Adalah type form yang menyediakan beberapa opsi dalam bentuk radio. Opsi ini membutuhkan properti `options` dari konfigurasi atau bisa juga dari `form->field` parameter.

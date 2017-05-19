@@ -1,5 +1,21 @@
 Modul `admin` datang dengan berbagai form field type yang siap digunakan. Konfigurasi form menggunakan struktur konfigurasi modul `form`. Beberapa type form field yang dikenal modul ini adalah:
 
+[checkbox](#checkbox)
+[checkbox-multiple](#checkbox-multiple)
+[checkbox-tree](#checkbox-tree)
+[date](#date)
+[file](#file)
+[hidden](#hidden)
+[multiple-ajax](#multiple-ajax)
+[multiple-file](#multiple-file)
+[radio](#radio)
+[radio-tree](#radio-tree)
+[select](#select)
+[select-ajax](#select-ajax)
+[text](#text)
+[textarea](#textarea)
+[wysiwyg](#wysiwyg)
+
 ## checkbox
 
 Membuat form dengan type checkbox. Satu-satunya form-validation rule yang dikenal oleh type ini adalah `required`.
@@ -223,6 +239,30 @@ mengupload file baru.
 <?= $this->form->field('avatar'); ?>
 ```
 ![multiple ajax](https://github.com/getphun/admin/raw/master/_doc/form-file.png)
+
+## hidden
+
+Adalah standar input hidden. Seperti namanya, type ini akan menghasilkan input
+type hidden sehingga tidak akan terlihat oleh user.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'protected' => [
+        'type'      => 'hidden',
+        'label'     => 'Protected',
+        'rules'     => []
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('protected'); ?>
+```
 
 ## multiple-ajax
 

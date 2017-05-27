@@ -4,7 +4,7 @@ Adalah helper HTML. Helper ini hanya memiliki satu tambahan fungsi global untuk 
 
 Adalah fungsi yang bertugas mengubah array menjadi attribute
 
-```
+```php
 /**
  * @param array $attrs name-value pair array yang akan diconvert menjadi attribute html
  * @return string

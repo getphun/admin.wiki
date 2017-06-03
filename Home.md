@@ -23,3 +23,4 @@ return [
 1. Helper
     1. [Pagination](Helper-Pagination)
     1. [HTML](Helper-HTML)
+    1. [Chart](Helper-Chart)

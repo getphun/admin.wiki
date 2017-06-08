@@ -21,6 +21,5 @@ return [
 1. [Kontroler] [.](Admin-Controller)
 1. [Template] [.](Admin-Template)
 1. Helper
-    1. [Pagination](Helper-Pagination)
     1. [HTML](Helper-HTML)
     1. [Chart](Helper-Chart)

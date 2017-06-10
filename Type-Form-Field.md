@@ -505,6 +505,28 @@ Adalah standar form input. Opsi ini mengenal dan mengimplementasikan rule `requi
 ```
 ![text](https://github.com/getphun/admin/raw/master/_doc/form-text.png)
 
+### Slugify
+
+Type text menerima atribut `data-slug="#other-field"` agar menjadikannya autofill dengan konten teks slug dari field lain. Menambahkan attribute `data-slug` pada type text akan membuat field ini mendengarkan nilai field lain dan mengisinya dengan konten slug dari nilai field lain pada setiap perubahan nilai field referensinya. Nilai atribut `data-slug` diisi dengan selector ke field input lain.
+
+Data atribut bisa juga ditambahkan dari konfigurasi form:
+
+```php
+'form-name' => [
+    'regional' => [
+        'type'      => 'text',
+        'label'     => 'Regional',
+        'attrs'     => [
+            'data-slug' => '#field-title'
+        ],
+        'rules'     => [
+            'required' => true,
+            ...
+        ]
+    ]
+]
+```
+
 ### Properti options
 Pada kondisi tertentu, jika nilai yang di-input user mungkin bagian dari data yang diketahui, akan lebih baik jika menambahkan properti `options` yang nantinya digunakan oleh input sebagai `typeahead`.
 

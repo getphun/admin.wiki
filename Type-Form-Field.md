@@ -6,6 +6,7 @@ Modul `admin` datang dengan berbagai form field type yang siap digunakan. Konfig
 1. [date](#date)
 1. [file](#file)
 1. [hidden](#hidden)
+1. [location](#location)
 1. [multiple-ajax](#multiple-ajax)
 1. [multiple-file](#multiple-file)
 1. [radio](#radio)
@@ -263,6 +264,32 @@ type hidden sehingga tidak akan terlihat oleh user.
 
 <?= $this->form->field('protected'); ?>
 ```
+
+## location
+
+Adalah field type untuk menambil atau menentukan koordinat suatu lokasi dengan
+hasil `latitude,longitude` dimana `latitude` dan `longitude` bersifat `float`.
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'location' => [
+        'type'      => 'location',
+        'label'     => 'Location',
+        'rules'     => []
+    ]
+]
+...
+```
+
+```php
+// ./theme/admin/home/index.phtml
+
+<?= $this->form->field('place'); ?>
+```
+
+![multiple ajax](https://github.com/getphun/admin/raw/master/_doc/form-location.png)
 
 ## multiple-ajax
 

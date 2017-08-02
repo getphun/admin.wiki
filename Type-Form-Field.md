@@ -578,6 +578,25 @@ Nilai option juga bisa dikirim melalui property kedua `$this->form->field` denga
 
 ![text typeahead](https://github.com/getphun/admin/raw/master/_doc/form-text-typeahead.png)
 
+Atau, jika nilai opsi tersebut sudah pernah didefinisikan di form lain, nilai `options` juga bisa mengarah ke form tersebut:
+
+```php
+// ./etc/config.php
+...
+'form-name' => [
+    'regional' => [
+        'type'      => 'text',
+        'label'     => 'Regional',
+        'options'   => 'user-address.regional',
+        'rules'     => [
+            'required' => true,
+            ...
+        ]
+    ]
+]
+...
+```
+
 ### Properti icon
 Form type `text` juga mendukung penambahan icon di bagian depan input dengan menambahkan properti `icon`. Isikan nilai icon dengan nama font awesome tanpa prefix `fa fa-`.
 
